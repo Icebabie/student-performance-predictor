@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Predicted Score</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .result-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .result-card h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .result-card h2 {
+        font-size: 4rem;
+        margin: 30px 0 50px 0; /* top 30px, bottom 50px spacing */
+        color: #fff;
+        animation: fadeIn 2s ease forwards;
+        }
+
+        .result-card p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            animation: fadeIn 1.5s ease forwards;
+        }
+        .back-btn {
+            text-decoration: none;
+            padding: 12px 30px;
+            background: #fff;
+            color: #764ba2;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+        .back-btn:hover {
+            background: #ffdd59;
+            color: #764ba2;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(-20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+<body>
+    <div class="result-card">
+    <h1>🎯 Your Predicted Score</h1>
+    {% if message %}
+        <h2>100 / 100</h2>
+        <p>{{ message }}</p>
+    {% elif predictions %}
+        <p>Based on your inputs, your predicted score is:</p>
+        <h2>{{ predictions }} / 100</h2>
+    {% else %}
+        <p>No prediction made yet.</p>
+    {% endif %}
+    <a href="{{ url_for('home') }}" class="back-btn">🔙 Go Back Home</a>
+</div>
+
+</body>
+</html>

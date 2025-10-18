@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Predict Your Score | SmartScore</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+    }
+    .form-container {
+        max-width: 500px;
+        width: 90%;
+        margin: 3rem auto;
+        padding: 2.5rem 3rem;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 25px rgba(108, 99, 255, 0.2);
+        text-align: center;
+        position: relative;
+    }
+    .form-container h2 {
+        margin-bottom: 2rem;
+        background: white;
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: left;
+    }
+    label {
+        font-weight: 500;
+        margin-bottom: 0.3rem;
+    }
+    input, select {
+        padding: 0.8rem 1rem;
+        border: none;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        outline: none;
+        transition: background 0.3s ease;
+        width: 100%;
+    }
+    input:focus, select:focus {
+        background: rgba(255, 255, 255, 0.2);
+    }
+    button {
+        margin-top: 1rem;
+        padding: 0.8rem 2rem;
+        border: none;
+        border-radius: 30px;
+        background: linear-gradient(135deg, #6C63FF, #8A82FF);
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.3s ease;
+        align-self: center;
+    }
+    button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 0 20px rgba(108, 99, 255, 0.6);
+    }
+    .back-link {
+        display: inline-block;
+        margin-top: 1rem;
+        color: #bbb;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+    .back-link:hover {
+        color: #fff;
+    }
+    .glow-bg {
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(108,99,255,0.4), transparent 70%);
+        top: 20%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        filter: blur(100px);
+        z-index: -1;
+    }
+</style>
+<script>
+function updateSleepMax() {
+    const studyHours = document.getElementById('hours_studied').value || 0;
+    const sleepInput = document.getElementById('sleep_hours');
+    sleepInput.max = 24 - studyHours;
+}
+</script>
+</head>
+<body>
+<div class="glow-bg"></div>
+<div class="form-container">
+    <h2>Enter Your Study Details</h2>
+    <form action="{{ url_for('form') }}" method="POST">
+        <div>
+            <label for="hours_studied">Hours Studied (per day):</label>
+            <input type="number" id="hours_studied" name="hours_studied" required min="0" max="24" oninput="updateSleepMax()">
+        </div>
+
+        <div>
+            <label for="extracurricular">Extracurricular Activities:</label>
+            <select id="extracurricular" name="extracurricular" required>
+                <option value="">-- Select --</option>
+                <option value="1">YES</option>
+                <option value="0">NO</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="previous_scores">Previous Score:</label>
+            <input type="number" id="previous_scores" name="previous_scores" required min="0" max="100">
+        </div>
+
+        <div>
+            <label for="sleep_hours">Sleep Hours (per day):</label>
+            <input type="number" id="sleep_hours" name="sleep_hours" required min="0" max="24">
+        </div>
+
+        <div>
+            <label for="sample_papers">Number of Sample Papers Practiced:</label>
+            <input type="number" id="sample_papers" name="sample_papers" required min="0">
+        </div>
+
+        <button type="submit">Predict My Performance 🚀</button>
+    </form>
+
+    <a href="/" class="back-link">← Back to Home</a>
+</div>
+</body>
+</html>

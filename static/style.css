@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top left, #181818, #0a0a0a);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Navbar */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 6%;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+.logo span {
+    color: #6C63FF;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+nav ul li a {
+    text-decoration: none;
+    color: #ddd;
+    transition: color 0.3s ease;
+}
+nav ul li a:hover {
+    color: #fff;
+}
+
+.btn {
+    background: #6C63FF;
+    padding: 0.6rem 1.2rem;
+    border-radius: 12px;
+    color: white;
+    font-weight: 500;
+    transition: background 0.3s ease;
+}
+.btn:hover {
+    background: #8A82FF;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.content {
+    max-width: 700px;
+    z-index: 10;
+    position: relative;
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+}
+
+.content h2 {
+    font-size: 2.5rem;
+    background: linear-gradient(to right, #6C63FF, #9B8CFF);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+}
+
+.content p {
+    font-size: 1rem;
+    color: #ccc;
+    margin-bottom: 2rem;
+}
+
+.cta {
+    display: inline-block;
+    background: linear-gradient(135deg, #6C63FF, #8A82FF);
+    padding: 0.8rem 2rem;
+    border-radius: 30px;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 0 15px rgba(108, 99, 255, 0.5);
+    transition: all 0.3s ease;
+}
+.cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(108, 99, 255, 0.8);
+}
+
+/* Glowing Background */
+.glow-bg {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(108,99,255,0.5), transparent 70%);
+    top: 20%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    filter: blur(100px);
+    animation: pulse 6s infinite alternate;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.2); }
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 1.5rem 0;
+    font-size: 0.9rem;
+    color: #aaa;
+    background: rgba(255, 255, 255, 0.02);
+}
